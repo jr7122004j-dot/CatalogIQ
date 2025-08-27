@@ -48,7 +48,9 @@ class ZeroShotClassifier:
         temperature: float = 100.0,
     ) -> None:
         self.embedder = embedder
-        self.taxonomy: list[TaxonomyEntry] = taxonomy or list(DEFAULT_TAXONOMY)
+        self.taxonomy: list[TaxonomyEntry] = (
+            list(DEFAULT_TAXONOMY) if taxonomy is None else taxonomy
+        )
         if not self.taxonomy:
             raise ValidationError("Taxonomy must contain at least one category.")
         self.temperature = temperature
