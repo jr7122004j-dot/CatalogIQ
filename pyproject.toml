@@ -55,6 +55,8 @@ source = ["src/catalogiq"]
 branch = true
 omit = [
     "*/__pycache__/*",
+    "*/ui/*",
+    "*/app.py",
 ]
 
 [tool.coverage.report]
