@@ -11,10 +11,20 @@ logger = get_logger(__name__)
 COMPLEMENTARY_CATEGORIES: dict[str, list[str]] = {
     "Topwear": ["Bottomwear", "Shoes", "Watches", "Bags"],
     "Bottomwear": ["Topwear", "Shoes", "Watches", "Belts"],
-    "Shoes": ["Socks", "Watches", "Bags", "Topwear"],
-    "Watches": ["Topwear", "Shoes", "Bags", "Belts"],
-    "Bags": ["Shoes", "Watches", "Topwear"],
+    "Shoes": ["Socks", "Watches", "Bags", "Sunglasses", "Belts"],
+    "Casual Shoes": ["Socks", "Watches", "Backpacks", "Caps"],
+    "Sports Shoes": ["Socks", "Sports Accessories", "Caps", "Shorts"],
+    "Formal Shoes": ["Belts", "Watches", "Ties", "Socks"],
+    "Sandals": ["Sunglasses", "Bags", "Jewellery"],
+    "Tops": ["Trousers", "Jeans", "Skirts", "Belts"],
+    "Shirts": ["Trousers", "Belts", "Watches", "Ties"],
+    "Tshirts": ["Jeans", "Track Pants", "Caps", "Backpacks"],
+    "Jeans": ["Shirts", "Tshirts", "Belts", "Shoes"],
+    "Watches": ["Topwear", "Shirts", "Shoes", "Bags", "Belts"],
+    "Bags": ["Shoes", "Wallets", "Watches", "Sunglasses"],
+    "Sunglasses": ["Caps", "Shoes", "Bags"],
     "Dress": ["Shoes", "Bags", "Watches", "Jewellery"],
+    "Dresses": ["Handbags", "Heels", "Jewellery", "Sunglasses"],
 }
 
 _DEFAULT_COMPLEMENTARY = ["Watches", "Bags", "Shoes"]

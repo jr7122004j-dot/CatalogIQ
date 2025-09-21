@@ -1,5 +1,8 @@
 """Streamlit tab for duplicate product detection and deduplication planning."""
 
+import io
+
+import pandas as pd
 import streamlit as st
 
 from catalogiq.duplicate_detection import DuplicateDetector
@@ -44,6 +47,26 @@ def render_duplicates_tab(engine: CatalogIQEngine) -> None:
             if not clusters:
                 st.success("No duplicate listings found at this threshold.")
                 return
+
+            plan_rows = [
+                {
+                    "cluster_id": c.cluster_id,
+                    "action": entry.action,
+                    "product_id": entry.product.product_id,
+                    "title": entry.product.title,
+                    "similarity": round(entry.similarity, 4),
+                }
+                for c in clusters
+                for entry in c.entries
+            ]
+            csv_buf = io.StringIO()
+            pd.DataFrame(plan_rows).to_csv(csv_buf, index=False)
+            st.download_button(
+                "Download Deduplication Plan (CSV)",
+                data=csv_buf.getvalue(),
+                file_name="catalogiq_dedup_plan.csv",
+                mime="text/csv",
+            )
 
             for cluster in clusters:
                 with st.expander(f"Cluster #{cluster.cluster_id} ({len(cluster.entries)} items)"):
