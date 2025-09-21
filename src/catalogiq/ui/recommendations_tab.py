@@ -15,10 +15,16 @@ def render_recommendations_tab(engine: CatalogIQEngine) -> None:
         st.warning("Catalog metadata is empty. Load or build the catalog index first.")
         return
 
-    sample_ids = list(engine.catalog.keys())[:200]
+    indexed_ids = [
+        pid for pid in engine.vector_store.product_ids if pid in engine.catalog
+    ][:200]
+    if not indexed_ids:
+        st.warning("No indexed products found in catalog. Run `catalogiq build-index` first.")
+        return
+
     selected_id = st.selectbox(
         "Select a product",
-        options=sample_ids,
+        options=indexed_ids,
         format_func=lambda pid: f"{pid} — {engine.catalog[pid].title or 'Untitled'}",
     )
 

@@ -11,7 +11,7 @@ def render_product_card(product: ProductItem, score: float | None = None) -> Non
     """Render a single catalog product card with optional similarity score."""
     with st.container(border=True):
         if product.image_path and Path(product.image_path).is_file():
-            st.image(product.image_path, use_container_width=True)
+            st.image(product.image_path, width=180)
         else:
             st.caption("No image available")
 
