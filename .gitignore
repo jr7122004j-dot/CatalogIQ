@@ -1,0 +1,48 @@
+# Local / project-internal folders
+OLD/
+.knowledge/
+.tasks/
+.exercises/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local databases & vector stores
+chroma_data/
+chroma_db/
+*.db
+
+# Caches & local data
+cache/
+data/
+.streamlit/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment variables
+.env
+
+# Coverage
+.coverage
+htmlcov/
